@@ -1,0 +1,130 @@
+.shimmer {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--gray-200) 25%,
+    var(--gray-100) 50%,
+    var(--gray-200) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: inherit;
+}
+
+[data-theme="dark"] .shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--gray-800) 25%,
+    var(--gray-700) 50%,
+    var(--gray-800) 75%
+  );
+  background-size: 200% 100%;
+}
+
+/* ─── Hero Skeleton ─────────────── */
+.heroSkeleton {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 16px;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 24px 24px 0;
+}
+
+.heroMain {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  height: 420px;
+  background: var(--gray-200);
+}
+
+[data-theme="dark"] .heroMain {
+  background: var(--gray-800);
+}
+
+.heroSide {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.heroSideItem {
+  flex: 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--gray-200);
+}
+
+[data-theme="dark"] .heroSideItem {
+  background: var(--gray-800);
+}
+
+/* ─── Card Skeleton ─────────────── */
+.cardSkeleton {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.cardImage {
+  aspect-ratio: 16 / 9;
+  background: var(--gray-200);
+}
+
+[data-theme="dark"] .cardImage {
+  background: var(--gray-800);
+}
+
+.cardBody {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skeletonLine {
+  height: 14px;
+  border-radius: 4px;
+  background: var(--gray-200);
+  overflow: hidden;
+}
+
+[data-theme="dark"] .skeletonLine {
+  background: var(--gray-800);
+}
+
+.w30 { width: 30%; height: 10px; }
+.w60 { width: 60%; }
+.w80 { width: 80%; }
+.w100 { width: 100%; }
+
+/* ─── Grid Skeleton ─────────────── */
+.gridSkeleton {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (max-width: 900px) {
+  .heroSkeleton {
+    grid-template-columns: 1fr;
+    padding: 16px 16px 0;
+  }
+  .heroMain { height: 300px; }
+  .heroSide { flex-direction: row; }
+  .heroSideItem { min-height: 160px; }
+  .gridSkeleton {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .heroSide { flex-direction: column; }
+  .gridSkeleton { grid-template-columns: 1fr; }
+}

@@ -1,202 +1,110 @@
-.container {
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+.page {
   min-height: 100vh;
-}
-
-.header {
-  background: linear-gradient(90deg, #2c3e50 0%, #4ca1af 100%);
-  padding: 20px;
-  position: fixed;
-  top: 0;
-  width: 100%;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  z-index: 100;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  color: #fff;
-  font-size: 2rem;
-  font-weight: bold;
-  margin: 0;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-}
-
-.socialLinks {
-  display: flex;
-  gap: 15px;
-}
-
-.socialIcon {
-  color: #fff;
-  font-size: 1.2rem;
-  text-decoration: none;
-  transition: transform 0.3s ease;
-}
-
-.socialIcon:hover {
-  transform: scale(1.1);
-}
-
-.subscribeButton {
-  background: #e74c3c;
-  color: #fff;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 5px;
-  font-size: 1rem;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background 0.3s ease, transform 0.3s ease;
-}
-
-.subscribeButton:hover {
-  background: #c0392b;
-  transform: translateY(-2px);
+  background: var(--background);
+  transition: background-color var(--transition-base);
 }
 
 .main {
+  padding-top: calc(var(--header-height) + 80px);
+}
+
+/* ─── Hero Section ──────────────── */
+.heroSection {
+  margin-bottom: var(--section-gap);
+}
+
+/* ─── Content Area ──────────────── */
+.contentArea {
   display: grid;
-  grid-template-columns: 3fr 1fr;
-  gap: 30px;
-  max-width: 1200px;
-  margin: 100px auto 0; 
-  padding: 30px;
+  grid-template-columns: 1fr 340px;
+  gap: 36px;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 24px;
 }
 
-.newsColumn {
-  background: rgba(255, 255, 255, 0.8);
-  border-radius: 15px;
-  padding: 30px;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+.contentMain {
+  min-width: 0;
 }
 
-.title {
-  font-size: 2.5rem;
-  margin-bottom: 30px;
-  color: #2c3e50;
-  border-bottom: 2px solid #4ca1af;
-  padding-bottom: 10px;
-}
-
-.newsList {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 30px;
-}
-
-.newsItem {
-  background: #fff;
-  padding: 25px;
-  border-radius: 10px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  cursor: pointer;
-}
-
-.newsItem:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-}
-
-.newsItem h3 {
-  font-size: 1.5rem;
-  color: #2c3e50;
-  margin-bottom: 10px;
-}
-
-.newsItem p {
-  color: #34495e;
-  line-height: 1.6;
-}
-
-.loading,
-.noMore {
+/* ─── Empty State ───────────────── */
+.empty {
   text-align: center;
-  margin-top: 30px;
-  color: #7f8c8d;
-  font-style: italic;
+  padding: 80px 24px;
+  animation: fadeIn 0.5s ease-out;
 }
 
-.sidebar {
-  background: rgba(255, 255, 255, 0.8);
-  padding: 30px;
-  border-radius: 15px;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+.emptyIcon {
+  color: var(--gray-300);
+  display: block;
+  margin: 0 auto 16px;
 }
 
-.sidebarItem {
-  margin-bottom: 30px;
-  background: rgba(255, 255, 255, 0.9);
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+.empty h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
 }
 
-.sidebarItem h3 {
-  font-size: 1.5rem;
-  color: #2c3e50;
-  margin-bottom: 15px;
-  border-bottom: 2px solid #4ca1af;
-  padding-bottom: 10px;
+.empty p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
 }
 
-.sidebarItem p {
-  color: #34495e;
-  line-height: 1.6;
-}
-
-.categoryTags {
+/* ─── Loading More ──────────────── */
+.loadingMore {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.categoryTag {
-  background: linear-gradient(90deg, #3498db 0%, #2980b9 100%);
-  color: #fff;
-  padding: 5px 10px;
-  border-radius: 20px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px 0;
+  color: var(--text-secondary);
   font-size: 0.9rem;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.categoryTag:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary-500);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
 }
 
-.link {
-  display: inline-block;
-  margin-top: 20px;
-  color: #3498db;
-  text-decoration: underline;
-  font-weight: bold;
-  transition: color 0.3s ease;
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
-.link:hover {
-  color: #2980b9;
+.endMessage {
+  text-align: center;
+  padding: 32px 0 16px;
+  color: var(--text-tertiary);
+  font-size: 0.88rem;
 }
 
-@media (max-width: 768px) {
-  .header {
-    flex-direction: column;
-    gap: 10px;
-    padding: 15px;
+/* ─── Responsive ────────────────── */
+@media (max-width: 1024px) {
+  .contentArea {
+    grid-template-columns: 1fr 280px;
+    gap: 24px;
   }
+}
 
-  .socialLinks {
-    margin: 10px 0;
-  }
-
+@media (max-width: 900px) {
   .main {
-    grid-template-columns: 1fr;
+    padding-top: calc(var(--header-height) + 70px);
   }
 
-  .sidebar {
-    margin-top: 30px;
+  .contentArea {
+    grid-template-columns: 1fr;
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .main {
+    padding-top: calc(var(--header-height) + 60px);
   }
 }
